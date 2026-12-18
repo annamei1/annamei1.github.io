@@ -36,7 +36,7 @@
         "url": "https://annamei1.github.io/",
         "name": "Anna (Zhengxian) Mei | Harvard Physics",
         "dateCreated": "2026-01-19",
-        "dateModified": "2026-11-05",
+        "dateModified": "2026-12-17",
         "mainEntity": {
             "@type": "Person",
             "@id": "https://annamei1.github.io/#anna-mei",
@@ -69,6 +69,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
     <style>
+        @font-face {
+            font-family: "Barlow Condensed";
+            src: url("fonts/barlow-condensed-semibold.woff") format("woff");
+            font-weight: 600;
+            font-display: swap;
+        }
+
         :root {
             --bg:        #e8f2fb;
             --bg-deep:   #d8eaf7;
@@ -106,98 +113,77 @@
             padding: 0;
         }
 
-        /* Layout Container */
         .container {
-            max-width: 1040px;
-            margin: 48px auto;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 40px;
-            padding: 0 32px;
+            max-width: 1160px;
+            margin: 40px auto;
+            padding: 0 28px;
         }
 
-        /* Left Sidebar (Profile) */
-        .sidebar {
-            flex: 1;
-            min-width: 250px;
-            text-align: center;
-        }
-
-        .profile-card {
-            background: var(--surface);
-            border: 1px solid var(--rule);
-            padding: 30px;
-            position: sticky;
-            top: 20px;
+        #about {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 200px;
+            grid-template-areas: "name photo" "bio photo" "links photo";
+            gap: 16px clamp(16px, 3vw, 40px);
+            align-items: center;
         }
 
         .profile-photo {
-            width: 150px;
-            height: 150px;
-            background-color: var(--bg-deep);
-            border-radius: 50%;
-            margin: 0 auto 20px auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            border: 2px solid var(--rule);
-        }
-
-        .profile-photo span {
-            color: var(--ink-mute);
-            font-size: 0.9em;
+            grid-area: photo;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 4px;
         }
 
         .name {
-            font-family: var(--font-display);
+            grid-area: name;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            align-self: end;
+            margin: 0;
+            font-size: clamp(2.3rem, 5vw, 3.2rem);
             font-weight: 600;
-            font-size: 2.1em;
-            line-height: 1.1;
-            letter-spacing: -0.01em;
-            color: var(--ink);
-            margin: 0 0 4px;
+            line-height: 1.04;
+            white-space: nowrap;
         }
 
-        .title {
+        .alternate-name {
+            transform: translate(10px, 9px);
             font-family: var(--font-body);
-            font-size: 0.95em;
+            font-size: 1.125rem;
+            font-weight: 400;
             color: var(--ink-mute);
-            margin-bottom: 20px;
         }
 
-        .contact-details {
+        .alternate-name[lang="zh"] {
+            font-family: '楷体', 'KaiTi', 'STKaiti', serif;
+        }
+
+        .paper-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 18px;
             font-family: var(--font-mono);
-            font-size: 0.72em;
-            color: var(--ink-mute);
-            text-align: left;
-            margin-top: 20px;
-            border-top: 1px solid var(--rule);
-            padding-top: 20px;
-            letter-spacing: 0.02em;
+            font-size: 0.78rem;
         }
 
-        .contact-item {
-            margin-bottom: 10px;
+        .profile-links {
+            grid-area: links;
+            display: flex;
+            align-items: baseline;
+            gap: 0 1.125rem;
+            font-size: 1rem;
+            white-space: nowrap;
+            overflow-x: auto;
         }
 
-        .contact-item a {
-            color: var(--ink-soft);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
+        .compact-label { display: none; }
 
-        .contact-item a:hover {
-            color: var(--blue);
-        }
+        .biography { grid-area: bio; }
 
-        /* Right Content Area */
-        .main-content {
-            flex: 2;
-            min-width: 300px;
-        }
-
-        section {
+        main > section {
             background: var(--surface);
             border: 1px solid var(--rule);
             padding: 32px 36px;
@@ -216,7 +202,7 @@
             border-bottom: 1px solid var(--rule);
         }
 
-        h3 {
+        h3, h4 {
             font-family: var(--font-display);
             font-weight: 600;
             font-size: 1.2em;
@@ -232,52 +218,78 @@
 
         p:last-child { margin-bottom: 0; }
 
-        .project-date {
-            font-family: var(--font-mono);
-            font-size: 0.7em;
-            color: var(--ink-mute);
-            text-transform: uppercase;
-            letter-spacing: 0.18em;
-            margin-bottom: 10px;
+        .news-item {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            column-gap: 0.8em;
+        }
+
+        .news-item time { font-variant-numeric: lining-nums tabular-nums; }
+
+        .research-group + .research-group {
+            margin-top: 32px;
+        }
+
+        .research-group > h3 {
+            margin: 0 0 12px;
+        }
+
+        .author-note {
+            color: var(--ink-soft);
+            font-size: 0.875rem;
+            font-weight: 400;
+        }
+
+        .publication {
+            display: grid;
+            container-type: inline-size;
+            grid-template-columns: clamp(110px, 17.25%, 184px) minmax(0, 1fr);
+            column-gap: clamp(12px, 2vw, 24px);
+            padding: 20px 0;
+        }
+
+        .publication + .publication {
+            border-top: 1px solid var(--rule);
+        }
+
+        .publication:first-of-type { padding-top: 0; }
+        .publication:last-child { padding-bottom: 0; }
+
+        .publication img {
             display: block;
+            width: 100%;
+            height: auto;
+            max-height: 148px;
+            grid-column: 1;
+            grid-row: 1 / 3;
+            align-self: center;
+            object-fit: contain;
         }
 
-        .project-item {
-            margin-bottom: 32px;
-            padding-bottom: 32px;
-            border-bottom: 1px solid var(--rule);
+        .publication h4 {
+            grid-column: 2;
+            align-self: end;
+            margin: 0 0 4px;
+            font-size: min(1.25rem, 1.98cqi);
+            line-height: 1.25;
         }
 
-        .project-item:last-child {
-            margin-bottom: 0;
-            padding-bottom: 0;
-            border-bottom: none;
+        .publication > div {
+            grid-column: 2;
+            font-size: 1rem;
         }
 
-        .edu-item {
-            margin-bottom: 16px;
+        .publication p {
+            margin: 4px 0;
+            line-height: 1.4;
         }
 
-        .edu-school {
-            font-family: var(--font-display);
-            font-weight: 600;
-            font-size: 1.15em;
-            display: block;
-            color: var(--ink);
-        }
-
-        .edu-degree {
-            display: block;
-            font-size: 0.95em;
+        .publication .venue {
+            font-size: 0.94em;
             color: var(--ink-soft);
         }
 
-        .edu-year {
-            font-family: var(--font-mono);
-            font-size: 0.85em;
-            color: var(--ink-mute);
-            letter-spacing: 0.06em;
-        }
+        .paper-links { margin-top: 8px; }
 
         a {
             color: var(--blue-soft);
@@ -289,142 +301,176 @@
             color: var(--blue);
         }
 
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-                padding: 0 16px;
+        @media (max-width: 900px) {
+            #about {
+                grid-template-columns: minmax(0, 1fr) clamp(100px, 17vw, 156px);
+                grid-template-areas: "name name" "bio photo" "links links";
             }
-            .profile-card {
-                position: static;
+        }
+
+        @media (max-width: 800px) {
+            .publication h4 {
+                grid-column: 1 / -1;
+                margin-bottom: 10px;
+                font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+                font-size: min(1.2rem, 3.6cqi);
             }
+            .publication h4.long-title { font-size: min(1.2rem, 3.1cqi); }
+            .publication h4.short-title { font-size: 1.2rem; }
+            .publication img { grid-row: 2; }
+        }
+
+        @media (max-width: 680px) {
+            .profile-links { gap: 0 clamp(6px, 2vw, 12px); font-size: clamp(0.82rem, 3.6vw, 1rem); }
+            .compact-label { display: inline; }
+            .full-label { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .container { margin: 16px auto; padding: 0 12px; }
+            main > section { padding: 22px 16px; margin-bottom: 16px; }
+            #about { grid-template-columns: minmax(0, 1fr) clamp(68px, 20vw, 100px); column-gap: 12px; }
+            .name { gap: clamp(6px, 2vw, 12px); font-size: clamp(1.75rem, 8vw, 2.3rem); }
+            .alternate-name { font-size: clamp(1rem, 4.5vw, 1.125rem); }
+            #research { padding-inline: 10px; }
+            .publication { grid-template-columns: min(27.6%, 110px) minmax(0, 1fr); }
+        }
+
+        @media (max-width: 360px) {
+            #about { padding-inline: 10px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        
-        <aside class="sidebar">
-            <div class="profile-card">
-                <div class="profile-photo">
-                    <img src="profile.JPG" alt="Portrait of Anna (Zhengxian) Mei" style="width: 100%; height: 100%; object-fit: cover;">
-                </div>
-
-                <h1 class="name">Anna Mei</h1>
-                <div class="title" style="margin-bottom: 5px;"><span style="font-family: '楷体', 'KaiTi', 'STKaiti', serif;">梅正贤</span>&ensp;Zhengxian Mei</div>
-                <div class="title">Ph.D. Candidate at Harvard</div>
-                
-                <div class="contact-details">
-                    <div class="edu-item">
-                        <span class="edu-school">Harvard University</span>
-                        <span class="edu-degree">Ph.D. in Physics</span>
-                        <span class="edu-year">2023 – Present</span>
-                    </div>
-                    <div class="edu-item">
-                        <span class="edu-school">Boston University</span>
-                        <span class="edu-degree">B.A. Physics &amp; Math</span>
-                        <span class="edu-degree"><em>Summa Cum Laude</em></span>
-                        <span class="edu-year">2019 – 2023</span>
-                    </div>
-
-                    <div class="contact-item" style="margin-top: 20px;">
-                        📧 <a href="mailto:amei@g.harvard.edu">amei@g.harvard.edu</a>
-                    </div>
-                    <div class="contact-item">
-                        📍 Cambridge, MA
-                    </div>
-                    <div class="contact-item">
-                        📚 <a href="https://inspirehep.net/authors/2724145" target="_blank" rel="me noopener noreferrer">INSPIRE-HEP</a>
-                    </div>
-                    <div class="contact-item">
-                        🎓 <a href="https://scholar.google.com/citations?user=ljPmxV4AAAAJ&amp;hl=en" target="_blank" rel="me noopener noreferrer">Google Scholar</a>
-                    </div>
-                    <div class="contact-item">
-                        🔗 <a href="https://www.linkedin.com/in/anna-mei-4ab913235" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
-                    </div>
-                    <div class="contact-item">
-                        🐦 <a href="https://x.com/Annaannamei" target="_blank" rel="me noopener noreferrer">Twitter / X</a>
-                    </div>
-                </div>
+    <main class="container">
+        <section id="about">
+            <h1 class="name">
+                <span>Anna Mei</span>
+                <span class="alternate-name" lang="zh">梅正贤</span>
+                <span class="alternate-name">Zhengxian Mei</span>
+            </h1>
+            <img class="profile-photo" src="profile.JPG" width="600" height="600" alt="Portrait of Anna (Zhengxian) Mei">
+            <div class="biography">
+                <p>
+                    I'm a physics Ph.D. student at Harvard, advised by <strong><a href="https://www.physics.harvard.edu/people/facpages/yin">Xi Yin</a></strong>. I also work closely with <strong><a href="https://cmsa.fas.harvard.edu/ss_people/michael-douglas/">Michael R. Douglas</a></strong> and groups of <strong><a href="https://billf.mit.edu">William T. Freeman</a></strong> and <strong><a href="https://bcs.mit.edu/directory/edward-h-adelson">Edward H. Adelson</a></strong>.
+                    Before Harvard, I earned my B.A. in mathematics and physics at Boston University. I graduated <em>summa cum laude</em> (top 5%).
+                </p>
+                <p>
+                    My research focuses on the interface between AI and physics. On the physics side, I work on formalizing mathematical physics, including method development and case studies. I previously worked on conformal field theory and string theory.
+                    On the AI side, I'm interested in representation learning for robotics and physical systems, and relating the way how humans vs. machines learn about physics. 
+                </p>
+                <p>
+                    Feel free to reach out if you are interested in any of my work!
+                </p>
             </div>
-        </aside>
+            <nav class="profile-links" aria-label="Contact and profiles">
+                <a href="mailto:amei@g.harvard.edu" aria-label="Email Anna Mei at amei@g.harvard.edu"><span class="full-label">amei@g.harvard.edu</span><span class="compact-label">Email</span></a>
+                <a href="https://inspirehep.net/authors/2724145" target="_blank" rel="me noopener noreferrer">INSPIRE-HEP</a>
+                <a href="https://scholar.google.com/citations?user=ljPmxV4AAAAJ&amp;hl=en" target="_blank" rel="me noopener noreferrer">Google Scholar</a>
+                <a href="https://www.linkedin.com/in/anna-mei-4ab913235" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+                <a href="https://x.com/Annaannamei" target="_blank" rel="me noopener noreferrer"><span class="full-label">Twitter / </span>X</a>
+            </nav>
+        </section>
 
-        <main class="main-content">
-            
-            <section id="about">
-                <h2>About Me</h2>
-                <p>
-                    I am a Physics Ph.D. candidate at Harvard University, advised by <strong>Xi Yin</strong>. I work closely with <strong>William T. Freeman</strong> group and <strong>Edward H. Adelson</strong> group.
-                    My current research focuses on physics-informed representation learning for robotics and physical systems.
-                </p>
-                <p>
-                    I also develop methods for formal verification and mathematical formalization in Lean.
-                </p>
+        <section id="news">
+            <h2>News</h2>
+            <p class="news-item">
+                <time datetime="2026-11">[11/2026]</time>
+                <span>I spoke about Formalization of QFT and my ongoing work at the 1st Formalization for Physics workshop (ICARM, Carnegie Mellon University).</span>
+            </p>
+            <p class="news-item">
+                <time datetime="2026-07">[07/2026]</time>
+                <span>I presented Formalization of QFT at the ICML AI4Math Workshop.</span>
+            </p>
+            <p class="news-item">
+                <time datetime="2026-05">[05/2026]</time>
+                <span>I joined AletheAI Inc. as a summer intern!</span>
+            </p>
+        </section>
+
+        <section id="research">
+            <h2 id="publications">Research</h2>
+            <section class="research-group" aria-labelledby="physics">
+                <h3 id="physics">Physics <span class="author-note">(authors listed in alphabetical order, per convention)</span></h3>
+                <article class="publication">
+                    <h4>How to Succeed at Multi-Trace Anomalous Dimensions Without Really Trying</h4>
+                    <img src="images/publications/multi-trace-spectrum.png" width="706" height="446" alt="Anomalous dimensions of triple-trace states plotted against spin.">
+                    <div>
+                        <p>G. Fardelli, A. L. Fitzpatrick, W. Li, <strong><u>A. Mei</u></strong>, and A. Novikova.</p>
+                        <p class="venue">Preprint, December 2026.</p>
+                        <div class="paper-links"><a href="https://arxiv.org/abs/2612.25293">arXiv</a></div>
+                    </div>
+                </article>
+                <article class="publication">
+                    <h4>Formalization of the Osterwalder-Schrader reconstruction theorem</h4>
+                    <img src="images/publications/os-reconstruction.png" width="1262" height="510" loading="lazy" alt="Title and abstract of Axioms for Euclidean Green’s Functions by Konrad Osterwalder and Robert Schrader.">
+                    <div>
+                        <p>M. R. Douglas, <strong><u>A. Mei</u></strong>, and X. Yin.</p>
+                        <div class="paper-links"><a href="https://github.com/xiyin137/OSreconstruction" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+                    </div>
+                </article>
+                <article class="publication">
+                    <h4 class="short-title">Formalization of QFT</h4>
+                    <img src="images/publications/gaussian-free-field.png" width="708" height="204" loading="lazy" alt="Covariance and characteristic functional defining the Gaussian free field.">
+                    <div>
+                        <p>M. R. Douglas, S. Hoback, <strong><u>A. Mei</u></strong>, and R. Nissim.</p>
+                        <p class="venue">ICML AI4Math Workshop 2026.</p>
+                        <div class="paper-links"><a href="https://arxiv.org/abs/2603.15770">arXiv</a></div>
+                    </div>
+                </article>
+                <article class="publication">
+                    <h4 class="long-title">LSZ in Action: Extracting Form Factors from Correlators Nonperturbatively in 2d φ⁴ Theory</h4>
+                    <img src="images/publications/lsz-form-factor.png" width="684" height="426" loading="lazy" alt="One-loop form factor from a Feynman diagram compared with the truncation result.">
+                    <div>
+                        <p>A. L. Fitzpatrick and <strong><u>Z. Mei</u></strong>.</p>
+                        <p class="venue"><em>JHEP</em> 03, 154 (2024).</p>
+                        <div class="paper-links"><a href="https://arxiv.org/abs/2308.11091">arXiv</a></div>
+                    </div>
+                </article>
             </section>
-
-            <section id="publications">
-                <h2>Publications</h2>
-                <p>
-                    "ACTS: Learning Visuo-Tactile World Models from Human Physical Interaction"<br>
-                    Y. Ma*, W. Xu*, P. Ye, <strong><u>A. Mei</u></strong>, Y. R. Song, T. Li, H. Chen, and E. H. Adelson.<br>
-                    [<a href="https://acts-anon.github.io" target="_blank" rel="noopener noreferrer">website</a>]
-                    [<a href="https://arxiv.org/abs/2610.24285">arXiv</a>]<br>
-                    CoRL 2026 Do Robots Need World Models Workshop.<br>
-                    Submitted to ICLR 2027.
-                </p>
-                <p>
-                    "Beyond LLM Judge: Mechanical Verification for Agentic Autoformalization"<br>
-                    <strong><u>A. Mei</u></strong> and M. R. Douglas.<br>
-                    [<a href="https://github.com/annamei1/FLMF-Ch7ErrFunc-Release" target="_blank" rel="noopener noreferrer">GitHub</a>]
-                    [<a href="https://arxiv.org/abs/2610.20573">arXiv</a>]<br>
-                    NeurIPS MATH-AI Workshop 2026.<br>
-                    Submitted to ICLR 2027.
-                </p>
-                <p>
-                    "Formalization of QFT"<br>
-                    M. R. Douglas*, S. Hoback*, <strong><u>A. Mei*</u></strong>, and R. Nissim*.<br>
-                    [<a href="https://arxiv.org/abs/2603.15770">arXiv</a>]<br>
-                    ICML AI4Math Workshop 2026.
-                </p>
-                <p>
-                    "LSZ in Action: Extracting Form Factors from Correlators Nonperturbatively in 2d φ⁴ Theory"<br>
-                    A. L. Fitzpatrick* and <strong><u>Z. Mei*</u></strong>.<br>
-                    [<a href="https://arxiv.org/abs/2308.11091">arXiv</a>]<br>
-                    <em>JHEP</em> 03, 154 (2024).
-                </p>
+            <section class="research-group" aria-labelledby="ai-robotics">
+                <h3 id="ai-robotics">AI + Robotics</h3>
+                <article class="publication">
+                    <h4>Hekate: One Shared Programmable Scene for Multi-player Video World Modeling</h4>
+                    <img src="images/publications/hekate-overview.png" width="1720" height="980" loading="lazy" alt="Hekate diagram showing three synchronized player views of one 3D scene, two data synthesis paths, and supervision at shared surface points.">
+                    <div>
+                        <p>R. An, S. Yang, Y. Yu, Y. Li, Y. Song, K. Zhou, <strong><u>A. Mei</u></strong>, X. Lin, Z. Wang, K. Li, T. Shen, R. Zhang, W. Zhang, and H. Hua.</p>
+                    </div>
+                </article>
+                <article class="publication">
+                    <h4>ACTS: Learning Visuo-Tactile World Models from Human Physical Interaction</h4>
+                    <img src="images/publications/acts-prediction.png" width="640" height="426" alt="Ground truth above ACTS predictions for the overhead camera, wrist camera, and tactile sensor views.">
+                    <div>
+                        <p>Y. Ma*, W. Xu*, P. Ye, <strong><u>A. Mei</u></strong>, Y. R. Song, T. Li, H. Chen, and E. H. Adelson.</p>
+                        <p class="venue">CoRL 2026 Do Robots Need World Models Workshop.</p>
+                        <div class="paper-links">
+                            <a href="https://acts-anon.github.io" target="_blank" rel="noopener noreferrer">Website</a>
+                            <a href="https://arxiv.org/abs/2610.24285">arXiv</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="publication">
+                    <h4>Beyond LLM Judge: Mechanical Verification for Agentic Autoformalization</h4>
+                    <img src="images/publications/verification-workflow.png" width="780" height="360" loading="lazy" alt="Workflow for verifying a Lean statement with semantic, numerical, and vacuity checks.">
+                    <div>
+                        <p><strong><u>A. Mei</u></strong> and M. R. Douglas.</p>
+                        <p class="venue">NeurIPS MATH-AI Workshop 2026.</p>
+                        <div class="paper-links">
+                            <a href="https://github.com/annamei1/FLMF-Ch7ErrFunc-Release" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            <a href="https://arxiv.org/abs/2610.20573">arXiv</a>
+                        </div>
+                    </div>
+                </article>
             </section>
+        </section>
 
-            <section id="projects">
-                <h2>Research Projects</h2>
-
-                <div class="project-item">
-                    <h3>Cross-Embodied Tactile-Guided Retargeting</h3>
-                    <p>
-                        We are developing transferable tactile-sensing hardware for human and robot hands to guide the retargeting of human demonstrations into robot actions.
-                        We designed the sensing units, wearable device, and sensor readout and processing pipeline from scratch.
-                        The retargeting method combines MediaPipe and AnyHand hand pose detection, DexPilot retargeting, and closed-loop tactile feedback to support long-horizon force-control tasks and reduce the visual gap between human and robot demonstrations.
-                    </p>
-                </div>
-
-                <div class="project-item">
-                    <h3>Physics-Informed Multi-View World Model</h3>
-                    <p>
-                        We developed a Blender-guided pipeline that conditions Matrix-Game 3.5 on rendered videos from a shared 3D scene to improve consistency across viewpoints for characters and their environments.
-                        We are also building a paired multi-view training dataset spanning Minecraft, CS:GO, and multiplayer racing games, using H3-World, Gemini, and Veo for data generation.
-                    </p>
-                </div>
-
-                <div class="project-item">
-                    <h3>OS Reconstruction</h3>
-                    <p>
-                        [<a href="https://github.com/xiyin137/OSreconstruction" target="_blank" rel="noopener noreferrer">GitHub</a>]<br>
-                        A formalization of Osterwalder–Schrader reconstruction theorem in Lean 4.
-                    </p>
-                </div>
-            </section>
-
-        </main>
-    </div>
+        <section id="misc">
+            <h2>Miscellaneous</h2>
+            <p><strong>Languages:</strong> Cantonese, Mandarin (Chinese), English</p>
+            <p><strong>Hobbies:</strong> Skiing, Badminton, Weight lifting</p>
+        </section>
+    </main>
 
 </body>
 </html>
