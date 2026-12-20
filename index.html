@@ -179,8 +179,6 @@
             overflow-x: auto;
         }
 
-        .compact-label { display: none; }
-
         .biography { grid-area: bio; }
 
         main > section {
@@ -313,16 +311,18 @@
                 grid-column: 1 / -1;
                 margin-bottom: 10px;
                 font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-                font-size: min(1.2rem, 3.6cqi);
+                font-size: 1.2rem;
             }
-            .publication h4.long-title { font-size: min(1.2rem, 3.1cqi); }
-            .publication h4.short-title { font-size: 1.2rem; }
             .publication img { grid-row: 2; }
         }
 
         @media (max-width: 680px) {
-            .profile-links { gap: 0 clamp(6px, 2vw, 12px); font-size: clamp(0.82rem, 3.6vw, 1rem); }
-            .compact-label { display: inline; }
+            .profile-links {
+                flex-wrap: wrap;
+                gap: 4px clamp(6px, 2vw, 12px);
+                font-size: clamp(0.82rem, 3.6vw, 1rem);
+            }
+            .profile-links a[href^="mailto:"] { flex-basis: 100%; }
             .full-label { display: none; }
         }
 
@@ -333,9 +333,19 @@
                 grid-template-columns: minmax(0, 1fr);
                 grid-template-areas: "photo" "name" "bio" "links";
             }
-            .profile-photo { width: clamp(68px, 20vw, 100px); justify-self: center; }
-            .name { gap: clamp(6px, 2vw, 12px); font-size: clamp(1.75rem, 8vw, 2.3rem); }
-            .alternate-name { font-size: clamp(1rem, 4.5vw, 1.125rem); }
+            .profile-photo { width: clamp(128px, 40vw, 180px); justify-self: center; }
+            .name {
+                flex-wrap: wrap;
+                justify-content: center;
+                text-align: center;
+                gap: 6px 12px;
+                font-size: clamp(1.75rem, 8vw, 2.3rem);
+            }
+            .name > :first-child { flex-basis: 100%; }
+            .alternate-name {
+                transform: none;
+                font-size: clamp(1rem, 4.5vw, 1.125rem);
+            }
             #research { padding-inline: 10px; }
             .publication { grid-template-columns: min(27.6%, 110px) minmax(0, 1fr); }
         }
@@ -358,7 +368,7 @@
             <div class="biography">
                 <p>
                     I'm a physics Ph.D. student at Harvard, advised by <strong><a href="https://www.physics.harvard.edu/people/facpages/yin">Xi Yin</a></strong>. I also work closely with <strong><a href="https://cmsa.fas.harvard.edu/ss_people/michael-douglas/">Michael R. Douglas</a></strong> and groups of <strong><a href="https://billf.mit.edu">William T. Freeman</a></strong> and <strong><a href="https://bcs.mit.edu/directory/edward-h-adelson">Edward H. Adelson</a></strong>.
-                    Before Harvard, I earned my B.A. in mathematics and physics at Boston University. I graduated <em>summa cum laude</em> (top 5%).
+                    Before Harvard, I earned my B.A. in mathematics and physics at Boston University, advised by <strong><a href="https://www.bu.edu/physics/profile/andrew-liam-fitzpatrick/">A. Liam Fitzpatrick</a></strong>. I graduated <em>summa cum laude</em> (top 5%).
                 </p>
                 <p>
                     My research focuses on the interface between AI and physics. On the physics side, I work on formalizing mathematical physics, including method development and case studies. I previously worked on conformal field theory and string theory.
@@ -369,7 +379,7 @@
                 </p>
             </div>
             <nav class="profile-links" aria-label="Contact and profiles">
-                <a href="mailto:amei@g.harvard.edu" aria-label="Email Anna Mei at amei@g.harvard.edu"><span class="full-label">amei@g.harvard.edu</span><span class="compact-label">Email</span></a>
+                <a href="mailto:amei@g.harvard.edu" aria-label="Email Anna Mei at amei@g.harvard.edu">amei@g.harvard.edu</a>
                 <a href="https://inspirehep.net/authors/2724145" target="_blank" rel="me noopener noreferrer">INSPIRE-HEP</a>
                 <a href="https://scholar.google.com/citations?user=ljPmxV4AAAAJ&amp;hl=en" target="_blank" rel="me noopener noreferrer">Google Scholar</a>
                 <a href="https://www.linkedin.com/in/anna-mei-4ab913235" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
@@ -415,7 +425,7 @@
                     </div>
                 </article>
                 <article class="publication">
-                    <h4 class="short-title">Formalization of QFT</h4>
+                    <h4>Formalization of QFT</h4>
                     <img src="images/publications/gaussian-free-field.png" width="708" height="204" loading="lazy" alt="Covariance and characteristic functional defining the Gaussian free field.">
                     <div>
                         <p>M. R. Douglas, S. Hoback, <strong><u>A. Mei</u></strong>, and R. Nissim.</p>
@@ -424,7 +434,7 @@
                     </div>
                 </article>
                 <article class="publication">
-                    <h4 class="long-title">LSZ in Action: Extracting Form Factors from Correlators Nonperturbatively in 2d φ⁴ Theory</h4>
+                    <h4>LSZ in Action: Extracting Form Factors from Correlators Nonperturbatively in 2d φ⁴ Theory</h4>
                     <img src="images/publications/lsz-form-factor.png" width="684" height="426" loading="lazy" alt="One-loop form factor from a Feynman diagram compared with the truncation result.">
                     <div>
                         <p>A. L. Fitzpatrick and <strong><u>Z. Mei</u></strong>.</p>
