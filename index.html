@@ -69,6 +69,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,200..900;1,200..900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
     <style>
+        @font-face {
+            font-family: "WenKai Name";
+            src: url("fonts/wenkai-name.woff") format("woff");
+            font-weight: 400;
+            font-display: swap;
+            unicode-range: U+6885, U+6B63, U+8D24;
+        }
+
         :root {
             --bg:        #e8f2fb;
             --bg-deep:   #d8eaf7;
@@ -151,7 +159,7 @@
         }
 
         .alternate-name[lang="zh"] {
-            font-family: '楷体', 'KaiTi', 'STKaiti', serif;
+            font-family: "WenKai Name", '楷体', 'KaiTi', 'STKaiti', serif;
         }
 
         .paper-links {
@@ -442,6 +450,19 @@
             </section>
             <section class="research-group" aria-labelledby="ai-robotics">
                 <h3 id="ai-robotics">AI + Robotics</h3>
+                <article class="publication">
+                    <h4>NDM Gym: Neural Dynamics Modeling Gym</h4>
+                    <img src="images/publications/ndm-gym.webp" width="600" height="360" loading="lazy" alt="Two simulated humanoid robots boxing in NDM Gym.">
+                    <div>
+                        <p>NDM Gym Contributors.</p>
+                        <p class="venue">Open-source software, 2026.</p>
+                        <div class="paper-links">
+                            <a href="https://frank-zy-dou.github.io/ndm-gym/">Documentation</a>
+                            <a href="https://github.com/Frank-ZY-Dou/ndm-gym">GitHub</a>
+                            <a href="https://huggingface.co/frankzydou/ndm-gym">Model weights</a>
+                        </div>
+                    </div>
+                </article>
                 <article class="publication">
                     <h4>Hekate: One Shared Programmable Scene for Multi-player Video World Modeling</h4>
                     <img src="images/publications/hekate-overview.png" width="1720" height="980" loading="lazy" alt="Hekate diagram showing three synchronized player views of one 3D scene, two data synthesis paths, and supervision at shared surface points.">
